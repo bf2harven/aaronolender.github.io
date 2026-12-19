@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sample&Fuse · Aaron Olender</title><meta name="description" content="Aaron Olender, PhD candidate in computer science at the Hebrew University of Jerusalem. Computer vision, novel view synthesis and medical imaging.">
+<link rel="stylesheet" href="style.css"><script defer src="site.js"></script></head>
+<body id="top"><a class="skip" href="#main">Skip to content</a>
+<header><a class="name" href="index.html">Aaron Olender</a><nav><a href="index.html#research">← All research</a></nav></header>
+<main id="main" class="paper">
+<div class="kicker">Computer vision &nbsp; / &nbsp; Dec 2026</div>
+<h1>Sample<em>&amp;</em>Fuse</h1>
+<h2>Enhancing Feed-Forward 3D Gaussian Splatting Renders with Per-Ray Depth Distributions</h2>
+<p>Aaron Olender*, Roni Itkin*, Ishay Be’ery, Ianir Ideses, Sagie Benaim, Eli Alshan</p>
+<small>* Equal contribution</small>
+<div class="links"><a href="https://arxiv.org/abs/2612.13496">Paper ↗</a><a href="https://github.com/bf2harven/Sample-and-Fuse">Code ↗</a><a href="https://huggingface.co/papers/2612.13496">Hugging Face ↗</a><a href="https://bf2harven.github.io/Sample-and-Fuse/">Project ↗</a></div>
+<figure><div class="compare">
+<img src="assets/sample-after.webp" alt="Sample and Fuse enhanced view"><img src="assets/sample-before.webp" alt="Original 3D Gaussian splatting render">
+<canvas width="672" height="384" hidden></canvas><span aria-hidden="true">‹ ›</span><input type="range" value="50" aria-label="Proportion of original render">
+</div><figcaption>Fig. 01 &nbsp; Drag to compare the renders. <span>Original &nbsp; / &nbsp; Sample&amp;Fuse</span></figcaption>
+<video muted playsinline loop controls preload="metadata" poster="assets/pair.jpg" src="assets/pair.mp4" aria-label="Side by side comparison of renders on four scenes"></video></figure>
+<div class="reading"><aside><a href="#idea">01 &nbsp; The idea</a><a href="#method">02 &nbsp; Method</a><a href="#results">03 &nbsp; Results</a></aside>
+<div><section id="idea"><h2>Where does the detail come from?</h2>
+<p>A leaf or a line of text can disappear in a new view even when it’s clear in the original photographs. If the estimated depth is wrong, looking up a single point in each photograph can miss the detail entirely.</p>
+<figure><video muted playsinline loop controls preload="metadata" poster="assets/032dee9fb0.jpg" src="assets/032dee9fb0.mp4" aria-label="Two input photographs of a statue, with camera trajectory and source contributions"></video><figcaption>Fig. 02 &nbsp; Red and blue show contributions from the two photographs. Green shows the original render.</figcaption></figure></section>
+<section id="method"><h2>Looking along the ray</h2><p>For each pixel, the Gaussian renderer already assigns weights to points along the viewing ray. We use those weights to sample several candidate depths, project them into the input views and learn how to blend the sampled colors with the render.</p>
+<figure><a href="assets/method.png"><img src="assets/method.png" alt="Sample and Fuse network diagram, from depth sampling to color fusion"></a><figcaption>Fig. 03 &nbsp; Open the method diagram at full resolution ↗</figcaption></figure></section>
+<section id="results"><h2>Does it transfer?</h2><p>With six input views, the network reduced LPIPS by 38% on average across previously unseen backbones. It also worked on new datasets and 4K renders without retraining.</p>
+<a class="more" href="https://bf2harven.github.io/Sample-and-Fuse/">Explore the full results ↗</a></section></div></div>
+<footer><a href="index.html#sample">← Selected research</a><a href="index.html#spherope">Next &nbsp; SpheRoPE →</a></footer></main></body></html>

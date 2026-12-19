@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Research · Aaron Olender</title><meta name="description" content="Aaron Olender, PhD candidate in computer science at the Hebrew University of Jerusalem. Computer vision, novel view synthesis and medical imaging.">
+<link rel="stylesheet" href="style.css"><script defer src="site.js"></script></head>
+<body id="top"><a class="skip" href="#main">Skip to content</a>
+<header><h1 class="name"><a href="index.html">Aaron Olender</a></h1><nav><a href="#research">Research</a><a href="#publications">Publications</a><a href="#about">About</a><a href="#cv">CV ↓</a></nav></header>
+<main id="main">
+<section class="hero" id="about" aria-label="About Aaron">
+<img class="hero-portrait" src="assets/me-portrait-wide.png" alt="Portrait of Aaron Olender" fetchpriority="high">
+<div class="bio">
+<p>I’m a PhD candidate in Computer Science at the <a href="https://www.cs.huji.ac.il/">Hebrew University of Jerusalem</a>, where I work with Prof. Leo Joskowicz. I’m also an Applied Science Intern at Amazon Prime Video Sports, where I research 3D reconstruction, novel view synthesis and generative models.</p>
+<p>In my doctoral work, I study how to reconstruct 3D images from fetal MRI scans affected by motion and how to train segmentation models with few labels.</p>
+<div class="links"><a href="mailto:aaron.olender@mail.huji.ac.il">Email ↗</a><a href="https://github.com/bf2harven">GitHub ↗</a><a href="https://scholar.google.com/citations?user=Muk9fO0AAAAJ&amp;hl=en">Google Scholar ↗</a><a href="https://www.linkedin.com/in/aaron-olender-39b660155/">LinkedIn ↗</a></div></div>
+</section>
+<section id="research">
+<div class="kicker"><h2>Selected research</h2><span>01 — 04</span></div>
+<article id="sample">
+<div class="summary"><h3><a href="sample-and-fuse.html">Sample&amp;Fuse</a></h3><span class="venue">Preprint</span>
+<p>Fine details often disappear when a 3D scene is rendered from a new viewpoint. Sample&amp;Fuse recovers them by sampling the original photographs at several possible depths along each viewing ray.</p>
+<div class="links"><a href="https://arxiv.org/abs/2612.13496">Paper ↗</a><a href="https://bf2harven.github.io/Sample-and-Fuse/">Project ↗</a><a href="https://github.com/bf2harven/Sample-and-Fuse">Code ↗</a></div><a class="more" href="sample-and-fuse.html">Try the interactive comparison →</a></div>
+<figure><video muted playsinline loop controls preload="metadata" poster="assets/sample-fuse-depthsplat.webp" src="assets/sample-fuse-depthsplat.mp4" aria-label="A moving divider compares DepthSplat on the left with Sample and Fuse on the right across four scenes"></video></figure>
+</article>
+<article id="spherope">
+<div class="summary"><h3>SpheRoPE</h3><span class="venue">ICLR 2027</span>
+<p>SpheRoPE uses spherical coordinates to generate seamless 360° images and videos with pretrained diffusion models. It requires no retraining or optimization for individual scenes.</p>
+<div class="links"><a href="https://arxiv.org/abs/2606.32033">Paper ↗</a><a href="https://orhir.github.io/SpheRoPE/">Project ↗</a><a href="https://github.com/orhir/SpheRoPE">Code ↗</a></div></div>
+<figure><video muted playsinline loop controls preload="metadata" poster="assets/spherope-comparison.webp" src="assets/spherope-comparison.mp4" aria-label="Stock RoPE and SpheRoPE compared side by side, showing positional frequencies, panorama seams, and the pole."></video></figure>
+</article>
+<article id="hco">
+<div class="summary"><h3>HCO</h3><span class="venue">MICCAI 2026</span>
+<p>Hierarchical Cautious Optimization improves semi-supervised learning baselines through a drop-in optimizer change. It updates momentum with labeled gradients first, then keeps unlabeled gradient components that agree with that direction. The approach extends to momentum-based optimizers such as SGD and AdamW.</p>
+<div class="links"><a href="https://doi.org/10.1007/978-3-032-38069-2_24">Paper ↗</a></div><details><summary>Compare fetal MRI segmentations</summary><div class="scans"><figure><img loading="lazy" src="assets/hco-baseline.webp" alt="Fetal MRI segmentation"><figcaption>AdamW</figcaption></figure><figure><img loading="lazy" src="assets/hco-hco.webp" alt="Fetal MRI segmentation"><figcaption>AdamW + HCO</figcaption></figure><figure><img loading="lazy" src="assets/hco-reference.webp" alt="Fetal MRI segmentation"><figcaption>Ground truth</figcaption></figure></div></details></div>
+<figure><video muted playsinline loop controls preload="metadata" poster="assets/hco-terracotta.webp" src="assets/hco-terracotta.mp4" aria-label="The labeled step sets positive momentum. HCO admits +4 and blocks −4. Standard SGD accepts both."></video></figure>
+</article>
+<article id="coversvr">
+<div class="summary"><h3>CoverSVR</h3><span class="venue">Research manuscript</span>
+<p>Fetal motion can leave gaps between MRI slices. CoverSVR estimates each slice’s position and orientation, maps the missing regions and uses that map to guide the next scan.</p>
+</div>
+<figure><video muted playsinline loop controls preload="metadata" poster="assets/coversvr.webp" src="assets/coversvr.mp4" aria-label="Estimated slice positions reveal coverage gaps that two targeted follow-up scans reduce."></video><figcaption>Two simulated follow-up scans target the gaps marked in red.</figcaption></figure>
+</article>
+</section>
+<section class="container publications" id="publications">
+      <div class="section-heading"><h2>Publications</h2><span class="section-note">10 publications &amp; manuscripts</span></div>
+      <div class="publication-controls" role="group" aria-label="Filter publications"><button class="filter active" aria-pressed="true" data-filter="all">All</button><button class="filter" aria-pressed="false" data-filter="vision">Computer vision</button><button class="filter" aria-pressed="false" data-filter="medical">Medical imaging</button><button class="filter" aria-pressed="false" data-filter="biology">Biology</button></div>
+      <p id="publication-count" class="sr-only" aria-live="polite">10 publications shown</p>
+      <div class="publication-list">
+                <article class="publication" data-category="vision"><div class="year">2026</div><div><h3>Sample&amp;Fuse: Enhancing Feed-Forward 3D Gaussian Splatting Renders with Per-Ray Depth Distributions</h3><p class="authors"><strong>A. Olender*</strong>, R. Itkin*, I. Be’ery, I. Ideses, S. Benaim, E. Alshan</p><p class="contribution">* Equal contribution</p><div class="publication-meta"><span>arXiv:2612.13496</span><span class="separator" aria-hidden="true">·</span><span class="pub-status preprint">Preprint</span><span class="separator" aria-hidden="true">·</span><a href="https://arxiv.org/abs/2612.13496">Paper ↗</a><span class="separator" aria-hidden="true">·</span><a href="https://bf2harven.github.io/Sample-and-Fuse/">Project ↗</a></div></div></article>
+        <article class="publication" data-category="vision"><div class="year">2027</div><div><h3>SpheRoPE: Zero-Shot Optimization-Free 360 Panorama Generation with Spherical RoPE</h3><p class="authors">O. Hirschorn, <strong>A. Olender</strong>, E. Alshan, I. Ideses, L. Fritz, S. Benaim</p><div class="publication-meta"><span>ICLR 2027</span><span class="separator" aria-hidden="true">·</span><span class="pub-status">Accepted</span><span class="separator" aria-hidden="true">·</span><a href="https://openreview.net/forum?id=LjdcKlasnX">OpenReview ↗</a><span class="separator" aria-hidden="true">·</span><a href="https://orhir.github.io/SpheRoPE/">Project ↗</a><span class="separator" aria-hidden="true">·</span><a href="https://arxiv.org/abs/2606.32033">arXiv ↗</a></div></div></article>
+        <article class="publication" data-category="medical"><div class="year">2026</div><div><h3>Hierarchical Cautious Optimization for Semi-supervised Medical Image Segmentation</h3><p class="authors"><strong>A. Olender</strong>, A. Rabinowich, J. Khawaja, D. Ben Bashat, L. Joskowicz</p><div class="publication-meta"><span>MICCAI 2026</span><span class="separator" aria-hidden="true">·</span><span class="pub-status">Published</span><span class="separator" aria-hidden="true">·</span><a href="https://doi.org/10.1007/978-3-032-38069-2_24">Paper ↗</a></div></div></article>
+        <article class="publication" data-category="medical"><div class="year">2026</div><div><h3>CoverSVR: Coverage-Aware Slice-to-Volume Reconstruction for Adaptive Fetal MRI Acquisition</h3><p class="authors"><strong>A. Olender</strong>, D. Ben Bashat, L. Joskowicz</p><div class="publication-meta"><span>Research manuscript</span><span class="separator" aria-hidden="true">·</span><span class="pub-status">Not yet public</span></div></div></article>
+        <article class="publication" data-category="medical"><div class="year">2026</div><div><h3>Fetal Liver Volume and Morphology in Growth-Restricted Fetuses and Their Association With Neonatal Morbidity: An MRI Study</h3><p class="authors">M. Misochnik, <strong>A. Olender</strong>, D. Schonberger, Y. Wexler, A. Zilberman, S. Vanetik, D. Link-Sourani, J. Herzlich, K. Krajden Haratz, H. Miremberg, L. Hiersch, L. Ben Sira, L. Joskowicz, D. Ben Bashat, A. Rabinowich</p><div class="publication-meta"><span>Journal of Magnetic Resonance Imaging</span><span class="separator" aria-hidden="true">·</span><span class="pub-status">Published</span><span class="separator" aria-hidden="true">·</span><a href="https://doi.org/10.1002/jmri.70613">Paper ↗</a></div></div></article>
+        <article class="publication" data-category="medical"><div class="year">2026</div><div><h3>Quantitative MRI Assessment of Gyrification and Brain Volume in Congenital Cytomegalovirus Fetuses and Postnatal Outcome</h3><p class="authors">O. R. Sadan, B. Yehuda, M. Yanko, <strong>A. Olender</strong>, Y. Wexler, G. Grisaru-Soen, Y. Leitner, A. Rabinowich, B. Specktor-Fadida, D. Schonberger, S. Ben Haim, T. Zimels, L. Joskowicz, L. Ben Sira, D. Ben Bashat</p><div class="publication-meta"><span>Prenatal Diagnosis</span><span class="separator" aria-hidden="true">·</span><span class="pub-status">Published</span><span class="separator" aria-hidden="true">·</span><a href="https://doi.org/10.1002/pd.70223">Paper ↗</a></div></div></article>
+        <article class="publication" data-category="medical"><div class="year">2025</div><div><h3>Anatomically-Informed Dynamic Weighting for Robust Semi-Supervised Fetal MRI Segmentation</h3><p class="authors"><strong>A. Olender</strong>, A. Rabinowich, J. Khawaja, M. Misochnik, D. Ben Bashat, L. Joskowicz</p><div class="publication-meta"><span>MICCAI 2025 · PIPPI Workshop</span><span class="separator" aria-hidden="true">·</span><span class="pub-status">Published</span><span class="separator" aria-hidden="true">·</span><a href="https://doi.org/10.1007/978-3-032-05997-0_17">Paper ↗</a></div></div></article>
+        <article class="publication" data-category="medical"><div class="year">2025</div><div><h3>Predicting adverse perinatal outcomes in small-for-gestational-age fetuses using MRI, ultrasound, and clinical data</h3><p class="authors">A. Rabinowich, <strong>A. Olender</strong>, N. Avisdris, Y. Wexler, B. Yehuda, S. Vanetik, J. Khawaja, T. Graziani, B. Neeman, A. Zilberman, M. Yanko, D. Schonberger, O. R. Sadan, M. Misochnik, B. Specktor-Fadida, D. Link-Sourani, J. Herzlich, K. Krajden Haratz, L. Hiersch, L. Ben Sira, L. Joskowicz, D. Ben Bashat</p><div class="publication-meta"><span>Radiology Advances</span><span class="separator" aria-hidden="true">·</span><span class="pub-status">Published</span><span class="separator" aria-hidden="true">·</span><a href="https://doi.org/10.1093/radadv/umaf030">Paper ↗</a></div></div></article>
+        <article class="publication" data-category="biology"><div class="year">2023</div><div><h3>Enteropathogenic E. coli infection co-elicits lysosomal exocytosis and lytic host cell death</h3><p class="authors">R. Shtuhin-Rahav, <strong>A. Olender</strong>, E. Zlotkin-Rivkin, E. A. Bouman, T. Danieli, Y. Nir-Keren, A. M. Weiss, I. Nandi, B. Aroeti</p><div class="publication-meta"><span>mBio</span><span class="separator" aria-hidden="true">·</span><span class="pub-status">Published</span><span class="separator" aria-hidden="true">·</span><a href="https://doi.org/10.1128/mbio.01979-23">Paper ↗</a></div></div></article>
+        <article class="publication" data-category="biology"><div class="year">2023</div><div><h3>3D Printing of Resilin in Water by Multiphoton Absorption Polymerization</h3><p class="authors">D. Kam, <strong>A. Olender</strong>, A. Rudich, Y. Kan-Tor, A. Buxboim, O. Shoseyov, S. Magdassi</p><div class="publication-meta"><span>Advanced Functional Materials</span><span class="separator" aria-hidden="true">·</span><span class="pub-status">Published</span><span class="separator" aria-hidden="true">·</span><a href="https://doi.org/10.1002/adfm.202210993">Paper ↗</a></div></div></article>
+      </div>
+    </section>
+    <section class="container about" id="cv">
+      <div class="section-heading"><h2>Academic profile</h2></div>
+      <button class="print" onclick="window.print()">Print academic profile ↗</button><div class="about-grid">
+        <section id="education" aria-labelledby="education-heading">
+          <h3 id="education-heading">Education</h3>
+          <div class="timeline">
+            <div><span>2023–present</span><strong>PhD, Computer Science</strong><p>Hebrew University of Jerusalem</p></div>
+            <div><span>2019–2023</span><strong>MSc, Bioengineering</strong><p>Hebrew University of Jerusalem</p></div>
+            <div><span>2015–2018</span><strong>BSc, Biology</strong><p>Hebrew University of Jerusalem</p></div>
+          </div>
+        </section>
+        <section id="experience" aria-labelledby="experience-heading">
+          <h3 id="experience-heading">Experience</h3>
+          <div class="timeline">
+            <div><span>2024–present</span><strong>Applied Science Intern</strong><p>Amazon Prime Video Sports</p></div>
+            <div><span>2022–2023</span><strong>Computer Vision Algorithm Engineer Intern</strong><p>Gentex Technologies</p></div>
+            <div><span>2022</span><strong>Computer Vision Research Intern</strong><p>Lightricks</p></div>
+          </div>
+        </section>
+      </div>
+    </section>
+    <footer class="site-footer" id="contact"><div class="container footer-inner"><div><h2>Get in touch</h2><p>I welcome research collaborations.</p></div><div class="footer-links"><a href="mailto:aaron.olender@mail.huji.ac.il">Email ↗</a><a href="https://www.linkedin.com/in/aaron-olender-39b660155/">LinkedIn ↗</a><a href="https://github.com/bf2harven">GitHub ↗</a><a href="https://elsc.huji.ac.il/he/lab-members/aaron-olender/">University profile ↗</a></div><p class="copyright">© 2026 Aaron Olender</p></div></footer>
+  </main>
+</body>
+</html>
