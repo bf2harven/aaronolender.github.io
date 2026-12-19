@@ -1,3 +1,79 @@
+// Google Analytics 4: no banner; restrict cookie use by region and honor opt-outs.
+(() => {
+  const id = 'G-8F7ZKJBTGG';
+  const optOutKey = 'ao-analytics-opt-out';
+  const disableKey = 'ga-disable-' + id;
+  let optedOut = false;
+  try { optedOut = localStorage.getItem(optOutKey) === '1'; } catch (_) {}
+  window[disableKey] = optedOut;
+
+  if (!optedOut) {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+    window.gtag('consent', 'default', {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+    window.gtag('consent', 'default', {
+      analytics_storage: 'granted',
+      region: ['IL', 'US']
+    });
+    window.gtag('set', 'ads_data_redaction', true);
+    window.gtag('js', new Date());
+    window.gtag('config', id, {
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+      cookie_prefix: 'ao',
+      cookie_domain: location.hostname,
+      cookie_expires: 15552000
+    });
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+    document.head.append(script);
+  }
+
+  // The footer explains measurement and provides an opt-out without a popup.
+  const privacy = document.createElement('details');
+  privacy.id = 'ao-analytics-privacy';
+  privacy.style.cssText = 'font-size:12px;line-height:1.5;max-width:70ch;grid-column:1/-1';
+  const summary = document.createElement('summary');
+  summary.textContent = 'Privacy & analytics';
+  summary.style.cursor = 'pointer';
+  const info = document.createElement('p');
+  info.style.cssText = 'font:inherit;margin:8px 0';
+  info.innerHTML = 'This website uses Google Analytics to measure visits and interactions. Analytics cookies are enabled by default for visitors in Israel and the United States; other regions receive cookieless measurement. Advertising features are disabled. <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses data</a>.';
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.style.cssText = 'font:inherit;background:none;border:1px solid currentColor;color:inherit;border-radius:4px;padding:4px 8px;cursor:pointer';
+  toggle.textContent = optedOut ? 'Enable regional analytics' : 'Disable analytics on this browser';
+  toggle.addEventListener('click', () => {
+    optedOut = !optedOut;
+    window[disableKey] = optedOut;
+    try { localStorage.setItem(optOutKey, optedOut ? '1' : '0'); } catch (_) {
+      if (!optedOut) {
+        toggle.textContent = 'Analytics preference could not be saved';
+        return;
+      }
+    }
+    if (optedOut) {
+      document.cookie.split(';').forEach(entry => {
+        const name = entry.split('=')[0].trim();
+        if (!/^ao_ga(?:_|$)/.test(name)) return;
+        document.cookie = name + '=; Max-Age=0; Path=/';
+        document.cookie = name + '=; Max-Age=0; Path=/; Domain=' + location.hostname;
+      });
+      toggle.textContent = 'Analytics disabled on this browser';
+    } else {
+      location.reload();
+    }
+  });
+  privacy.append(summary, info, toggle);
+  (document.querySelector('.footer-inner') || document.querySelector('footer') || document.body).append(privacy);
+})();
+
 const $ = s => document.querySelector(s);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 // Decorative particles along the left edge of the illustration, not measured data.
